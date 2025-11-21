@@ -1,0 +1,242 @@
+/* --- 1. Variáveis e Reset --- */
+:root {
+    --bg-color: #0f172a;
+    --text-color: #e2e8f0;
+    --primary: #38bdf8;
+    --card-bg: #1e293b;
+    --nav-height: 60px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: 'Inter', sans-serif; /* Importe sua fonte preferida */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* --- 2. Estilos Base (Mobile Padrão) --- */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo { font-weight: bold; font-size: 1.5rem; color: var(--primary); text-decoration: none; }
+
+/* Menu Mobile Oculto por padrão */
+.nav {
+    position: absolute;
+    top: var(--nav-height);
+    right: 0;
+    width: 100%;
+    background: var(--card-bg);
+    height: 0;
+    overflow: hidden;
+    transition: height 0.3s ease;
+}
+
+/* Classe que o JS vai adicionar para abrir o menu */
+.nav.active { height: 200px; border-bottom: 2px solid var(--primary); }
+
+.nav-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    list-style: none;
+    padding: 1rem 0;
+}
+
+.nav-list li a { color: var(--text-color); text-decoration: none; padding: 0.5rem; display: block; }
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Hero Section */
+.hero {
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.btn-primary {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--primary);
+    color: var(--bg-color);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* Grid de Projetos (Mobile: 1 coluna) */
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 1.5rem;
+    padding: 2rem 1rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #334155;
+}
+
+.card-img { height: 150px; background-color: #334155; } /* Simulação de imagem */
+.card-content { padding: 1rem; }
+
+/* --- 3. Breakpoints (Desktop Expansion) --- */
+@media (min-width: 768px) {
+    .menu-btn { display: none; } /* Esconde botão hambúrguer */
+
+    .nav {
+        position: static;
+        height: auto;
+        width: auto;
+        background: transparent;
+        border: none;
+    }
+
+    .nav-list {
+        flex-direction: row;
+        gap: 2rem;
+        padding: 0;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsivo automático */
+    }
+    
+    .hero h1 { font-size: 3rem; }
+}
+
+.carousel-container {
+    display: flex;
+    overflow-x: auto; /* Permite rolagem horizontal */
+    scroll-snap-type: x mandatory; /* O efeito "imã" no eixo X */
+    gap: 1rem;
+    padding-bottom: 1rem; /* Espaço para a barra de rolagem não colar */
+    
+    /* Esconde a barra de rolagem feia (opcional) */
+    scrollbar-width: none; /* Firefox */
+}
+
+/* Esconde barra de rolagem no Chrome/Safari/Edge */
+.carousel-container::-webkit-scrollbar {
+    display: none;
+}
+
+.cert-card {
+    /* O card não pode encolher, ele tem tamanho fixo */
+    flex: 0 0 250px; 
+    scroll-snap-align: center; /* Quando parar de rolar, centraliza esse card */
+    background: var(--card-bg);
+    border: 1px solid #334155;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    
+    /* Efeito visual simples */
+    transition: transform 0.3s ease; border-color: 0.3s;
+    text-decoration: none; /* Remove o sublinhado */
+    color: var(--text-color); /* Força a cor do texto original */
+    display: block; /* Garante que o link se comporte como uma caixa */
+    cursor: pointer;
+    position: relative; /* Para posicionar efeitos se quiser depois */
+}
+
+.click-hint {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: bold;
+    opacity: 0; /* Escondido por padrão */
+    transition: opacity 0.3s;
+}
+
+/* Só mostra o texto "Ver certificado" quando passar o mouse */
+.cert-card:hover .click-hint {
+    opacity: 1;
+}
+
+/* Estilo para a caixa que envolve o ícone */
+.cert-icon {
+    margin-bottom: 1rem;
+    display: inline-block;
+}
+
+/* Estilo DIRETO no ícone (a tag i) */
+.cert-icon i {
+    font-size: 3rem;        /* Tamanho grande (48px) */
+    color: var(--text-color);  /* Cor azul neon */
+    font-weight: bold;      /* Deixa o traço mais grosso */
+}
+
+/* Estilo do Footer Geral */
+.footer {
+    background-color: var(--card-bg); /* Usa a cor escura dos cards */
+    padding: 3rem 1rem 1rem 1rem;
+    text-align: center;
+    border-top: 1px solid #334155;
+    margin-top: 4rem; /* Espaço para separar do conteúdo anterior */
+}
+
+.footer h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary);
+}
+
+/* Estilo dos Links Sociais */
+.social-links {
+    display: flex;
+    justify-content: center; /* Centraliza os ícones */
+    gap: 2rem; /* Espaço entre os ícones */
+    margin: 2rem 0;
+}
+
+.social-links a {
+    color: var(--text-color);
+    font-size: 2.5rem; /* Tamanho dos ícones */
+    transition: transform 0.3s, color 0.3s;
+    display: inline-block; /* Necessário para o transform funcionar */
+}
+
+/* Efeito Hover (Ao passar o mouse) */
+.social-links a:hover {
+    color: var(--primary); /* Fica azul neon */
+    transform: translateY(-5px); /* Sobe um pouquinho */
+}
+
+.footer-bottom {
+    margin-top: 2rem;
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+/* Um detalhe visual para Desktop: Hover */
+@media (min-width: 768px) {
+    .cert-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+    }
+}
